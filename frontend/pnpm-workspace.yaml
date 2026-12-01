@@ -19,3 +19,15 @@ overrides:
   # GHSA-mrhx-c7xc-m3w5 — memory exhaustion validating oversized constrained
   # collections. Dev-only; pulled in through eslint-plugin-react-hooks -> zod.
   zod: '>=4.6.6'
+
+# Advisories that don't apply to this app. Each entry needs a rationale and a
+# removal condition.
+auditConfig:
+  ignoreGhsas:
+    # cross-spawn command injection when spawning batch files on Windows.
+    # Dev-only (eslint -> cross-spawn) and everything here runs on Linux
+    # (Docker, CI). The fix (7.1.0, published 2026-11-28) is still inside the
+    # 7-day minimum-release-age cooldown in .npmrc. Remove this entry and add
+    # `cross-spawn: '>=7.1.0'` to overrides once the cooldown passes
+    # (on or after 2026-12-06).
+    - GHSA-ghv9-86vm-4v8m
