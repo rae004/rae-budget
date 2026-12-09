@@ -7,6 +7,11 @@ overrides:
   # GHSA-rgw5-rvv9-x895, GHSA-qhr7-859c-m2p7, GHSA-6j4f-fj2g-mc7p — DoS via
   # unbounded/uncontrolled recursion. Pulled in through eslint -> minimatch.
   brace-expansion: '>=5.0.11'
+  # GHSA-3924-r96c-gp9w — proto key bypasses cache-key weighting in the shared
+  # matcher cache. Dev-only; pulled in through eslint -> @eslint/config-array
+  # and typescript-eslint -> typescript-estree. Remove once they require
+  # minimatch >=11.0.10.
+  minimatch: '>=11.0.10'
   # GHSA-2v37-7h3g-55p8 — custom generators can loop indefinitely when size
   # is zero. Pulled in through vite/vitest -> postcss.
   nanoid: '>=3.3.18'
