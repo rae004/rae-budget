@@ -24,6 +24,12 @@ Personal budget tracking application for managing pay periods, bills, and spendi
 - **Bill Templates**: Create reusable templates for recurring bills with due day of month
 - **Spending Tracking**: Log daily spending with categories, inline editing, and running totals
 - **Real-time Calculations**: Automatic totals for bills, spending, and remaining balance
+- **Insights Dashboard**: Charts across pay periods, filtered by date range, category, amount and bills/spending, grouped by period or month. Filters are kept in the URL, so a view can be bookmarked ([implementation plan](docs/dashboard-insights-implementation-plan.md))
+  - *Spending by Category*: donut of each category's share, with progress against monthly targets
+  - *Spending Over Time*: discretionary spending per period or month
+  - *Category Trend*: stacked bars by category, with target reference lines
+  - *Income vs Expenses*: stacked bills and discretionary spending against an income line
+  - *Income Over Time*: base and additional income, stacked
 - **Categories**: Full CRUD on the Settings page with safe-delete (delete-in-use returns a confirmation modal showing affected bills/spending; force-delete uncategorizes them via DB cascade)
 - **Data Management**: Export all data to JSON, import from backup, or reset all data
 - **Settings Page**: Manage categories, run data exports/imports/resets
@@ -31,7 +37,7 @@ Personal budget tracking application for managing pay periods, bills, and spendi
 ## Tech Stack
 
 - **Backend**: Flask 3.x, SQLAlchemy 2.x, Pydantic 2.x, PostgreSQL 17
-- **Frontend**: React 19, TypeScript, TanStack Query, Vite, TailwindCSS 4.x, DaisyUI 5.x
+- **Frontend**: React 19, TypeScript, TanStack Query, Vite, TailwindCSS 4.x, DaisyUI 5.x, Recharts
 - **Package Management**: UV (Python), pnpm (Node)
 - **Development**: Docker Compose, Ruff (linting), ESLint
 
@@ -183,6 +189,7 @@ rae-budget/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/   # React components (each with co-located *.test.tsx)
+│   │   │   └── insights/ # Insights dashboard charts
 │   │   ├── contexts/     # React contexts
 │   │   ├── hooks/        # TanStack Query hooks
 │   │   ├── pages/        # Page components
