@@ -278,11 +278,7 @@ To check current PR state: `gh pr list --state all --head <branch> --limit 5`. A
 
 These come from accumulated feedback. Honor them by default.
 
-- **Be concise.** Short answers; no repetition or decorative tables. Lead with the answer or fix in 1–3 sentences. Don't pre-emptively dump a tradeoff comparison; ask "want more detail?" if useful.
 - **PRs are squash-merged.** Merge commits are disabled. The PR title is the commit message and must be a Conventional Commit, because it decides the release.
-- **Don't deflect blame.** When something breaks, accept it as "ours" and pivot to the fix. Skip forensic arguments to prove I didn't cause it, even if technically right.
-- **Verify PR state before referencing it.** Don't say "pushed to PR #N" without confirming #N is still open. The user merges quickly; old PRs may be closed/merged when you push next.
-- **User prefers to run Docker commands themselves** in some cases. If they say "I'll run that" — wait for them.
 
 ---
 
